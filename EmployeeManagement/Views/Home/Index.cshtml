@@ -1,0 +1,39 @@
+﻿@model IEnumerable<Employee>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+@{
+    ViewBag.Title = "Employee List";
+}
+
+<div class="card-deck">
+    <div class="row">
+        @foreach (var employee in Model)
+        {
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>@employee.Email</h3>
+                    </div>
+
+                    <div class="card-body text-center">
+                        <img src="~/images/@employee.PhotoPath"
+                             style="width:100px;height:100px;"
+                             asp-append-version="true" />
+
+                        <h5>Employee ID: @employee.Id</h5>
+                        <h5>Employee Name: @employee.Name</h5>
+                        <h5>Department: @employee.Department</h5>
+                    </div>
+
+                    <div class="card-footer text-center">
+                        <a asp-controller="Home" asp-action="Details"
+                           asp-route-id="@employee.EncryptedId" class="btn btn-primary">View</a>
+
+                        <a asp-action="Edit" asp-controller="Home" asp-route-id="@employee.Id" class="btn btn-primary">Edit</a>
+                        <a href="#" class="btn btn-danger">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
